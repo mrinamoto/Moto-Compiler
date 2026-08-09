@@ -1,0 +1,141 @@
+export const cases = [
+  {
+    name: "lexical_english",
+    ok: true,
+    output: "value=12\n",
+    tokenLexemes: ["int", "float", "char", "int_not_a_keyword"],
+    tokenKinds: [
+      "KEYWORD",
+      "IDENTIFIER",
+      "INT_LITERAL",
+      "FLOAT_LITERAL",
+      "CHAR_LITERAL",
+      "OPERATOR",
+    ],
+  },
+  {
+    name: "lexical_bangla",
+    ok: true,
+    output: "যোগ=15\n",
+    tokenLexemes: ["পূর্ণসংখ্যা", "যোগ", "১২", "৩"],
+  },
+  {
+    name: "precedence",
+    ok: true,
+    output: "result=19\n",
+    parseContains: ["BinaryOp  '+'", "BinaryOp  '*'"],
+  },
+  {
+    name: "control_flow",
+    ok: true,
+    output: "sum=13\n",
+    parseContains: ["IfStmt", "WhileStmt", "ForStmt"],
+  },
+  {
+    name: "functions_recursion",
+    ok: true,
+    output: "factorial=720\n",
+    symbols: ["factorial", "main"],
+  },
+  { name: "array_io", stdin: "4\n2 4 6 8\n", ok: true, output: "sum=20\n", symbols: ["values"] },
+  {
+    name: "struct_pointer",
+    ok: true,
+    output: "pair=15\n",
+    parseContains: ["StructDef", "MemberAccess"],
+  },
+  {
+    name: "bangla_execution",
+    ok: true,
+    output: "বিজোড়=3\n",
+    parseContains: ["ForStmt", "IfStmt"],
+  },
+  {
+    name: "short_circuit",
+    ok: true,
+    output: "safe\n",
+    irOrder: ["ifFalse 0 goto", " / zero"],
+    irContains: ["ifFalse", "goto"],
+  },
+  { name: "scope_shadow", ok: true, output: "inner=2 outer=1\n" },
+  {
+    name: "optimizer",
+    ok: true,
+    output: "value=26\n",
+    optimizeContains: ["constant folding", "algebraic simpl."],
+  },
+  {
+    name: "illegal_character",
+    ok: false,
+    diagnostic: { phase: "lexical", contains: "Illegal character" },
+  },
+  {
+    name: "syntax_missing_semicolon",
+    ok: false,
+    diagnostic: { phase: "syntax", contains: "Syntax error" },
+  },
+  {
+    name: "duplicate_declaration",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "Redeclaration" },
+  },
+  {
+    name: "undeclared_identifier",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "Undeclared identifier", colAtLeast: 5 },
+  },
+  {
+    name: "invalid_loop_control",
+    ok: false,
+    diagnostics: [
+      { phase: "semantic", contains: "'break' used outside a loop" },
+      { phase: "semantic", contains: "'continue' used outside a loop" },
+    ],
+  },
+  {
+    name: "undefined_function",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "undefined function" },
+  },
+  {
+    name: "argument_count",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "expects 2 argument" },
+  },
+  { name: "argument_type", ok: false, diagnostic: { phase: "semantic", contains: "argument 1" } },
+  { name: "return_type", ok: false, diagnostic: { phase: "semantic", contains: "return" } },
+  {
+    name: "array_misuse",
+    ok: false,
+    diagnostics: [
+      { phase: "semantic", level: "warning", contains: "out of bounds" },
+      { phase: "runtime", contains: "out of bounds" },
+    ],
+  },
+  {
+    name: "pointer_misuse",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "not a pointer" },
+  },
+  {
+    name: "struct_member",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "no member named" },
+  },
+  {
+    name: "modulo_float",
+    ok: false,
+    diagnostic: { phase: "semantic", contains: "requires integer operands" },
+  },
+  {
+    name: "long_identifier",
+    ok: false,
+    diagnostic: { phase: "lexical", contains: "Identifier is too long" },
+  },
+  {
+    name: "runtime_division_zero",
+    ok: false,
+    diagnostic: { phase: "runtime", contains: "Division by zero" },
+    exitCode: -1,
+  },
+];

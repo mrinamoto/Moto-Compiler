@@ -1,0 +1,13 @@
+int main() {
+    int sum = 0;
+    int i = 0;
+    while (i < 3) { sum = sum + i; i++; }
+    for (int j = 0; j < 5; j++) {
+        if (j == 1) continue;
+        if (j == 4) break;
+        sum = sum + j;
+    }
+    if (sum == 8) sum = sum + 5; else sum = 0;
+    printf("sum=%d\n", sum);
+    return 0;
+}

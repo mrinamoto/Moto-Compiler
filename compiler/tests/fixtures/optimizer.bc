@@ -1,0 +1,6 @@
+int main() {
+    int value = 2 * 3 + 4 * 5;
+    int same = value + 0;
+    printf("value=%d\n", same);
+    return 0;
+}

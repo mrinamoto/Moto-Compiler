@@ -1,0 +1,4 @@
+int main() {
+    int this_identifier_is_intentionally_longer_than_the_documented_moto_compiler_identifier_limit_so_that_silent_ir_truncation_can_never_return = 1;
+    return 0;
+}

@@ -1,0 +1,2 @@
+int load(int *value) { return *value; }
+int main() { float value = 2.5; return load(value); }

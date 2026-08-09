@@ -1,0 +1,11 @@
+// operators: + - * / % <= >= == != && ||
+int main() {
+    int int_not_a_keyword = 0;
+    int value = 7;
+    float ratio = 2.5;
+    char marker = 'A';
+    value = value + (int_not_a_keyword == 0);
+    if (ratio >= 2.0 && marker != 'B') value = value + 4;
+    printf("value=%d\n", value);
+    return 0;
+}

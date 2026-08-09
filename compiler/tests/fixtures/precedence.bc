@@ -1,0 +1,5 @@
+int main() {
+    int result = 2 + 3 * 4 + (10 - 5);
+    printf("result=%d\n", result);
+    return 0;
+}

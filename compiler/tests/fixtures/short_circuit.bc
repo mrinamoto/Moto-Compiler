@@ -1,0 +1,6 @@
+int main() {
+    int zero = 0;
+    if (0 && (10 / zero)) printf("bad-and\n");
+    if (1 || (10 / zero)) printf("safe\n");
+    return 0;
+}

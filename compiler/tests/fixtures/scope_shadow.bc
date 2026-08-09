@@ -1,0 +1,6 @@
+int main() {
+    int value = 1;
+    { int value = 2; printf("inner=%d ", value); }
+    printf("outer=%d\n", value);
+    return 0;
+}

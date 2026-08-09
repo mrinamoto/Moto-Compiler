@@ -1,0 +1,9 @@
+struct Pair { int left; int right; };
+int add(struct Pair *pair) { return pair->left + pair->right; }
+int main() {
+    struct Pair value;
+    value.left = 7;
+    value.right = 8;
+    printf("pair=%d\n", add(&value));
+    return 0;
+}
